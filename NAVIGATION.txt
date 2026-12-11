@@ -1,11 +1,13 @@
-Navigation is connected with real HTML pages:
-Home -> dashboard.html
-About -> about.html
-Projects -> portfolio.html
-Contact -> contact.html
-Blog -> blog.html
-Login -> login.html
-Sign up -> register.html
+Navigation uses React Router and supports these routes:
+Home -> /
+About -> /about
+Education -> /education
+Skills -> /skills
+Projects -> /portfolio
+Blog -> /blog
+Contact -> /contact
+Login -> /login
+Sign up -> /register
+Dashboard -> /dashboard (requires authentication)
 
-Open index.html or dashboard.html.
-For JavaScript modules/Firebase work, run the folder with VS Code Live Server or another local web server.
+The previous .html URLs remain supported. Run `npm install`, then `npm run dev` to start the application.

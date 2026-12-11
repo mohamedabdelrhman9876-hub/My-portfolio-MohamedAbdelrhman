@@ -1,17 +1,17 @@
 FIREBASE SETUP
 
 1. Use the existing Firebase project. Do NOT create a new Firebase project.
-2. Keep the existing Firebase configuration in js/firebase.js.
-3. Enable Authentication > Sign-in method > Email/Password.
+2. The existing Firebase web configuration is preserved in src/firebase/firebase.js.
+3. Enable Authentication > Sign-in method > Email/Password and Google.
 4. Make sure Firestore Database is enabled.
-5. Deploy firebase/firestore.rules in the existing Firebase project.
-6. In firebase/firestore.rules replace YOUR_OWNER_UID with the Firebase Authentication UID of the portfolio owner.
-7. The Contact form writes public messages to the messages collection. Only the owner UID can read those messages.
+5. In firebase/firestore.rules replace YOUR_OWNER_UID with the Firebase Authentication UID of the portfolio owner, then deploy the rules.
+6. The Contact form writes public messages to the messages collection. Existing rules allow authenticated users to read messages and only the owner to update or delete them.
 8. Do not put a Firebase Admin SDK key, service-account JSON, private key, or password in frontend files.
-9. Run the site through a local web server such as VS Code Live Server. Do not open the HTML files with file://.
+9. Run `npm install` and `npm run dev`. Do not open the HTML files with file://.
 
 Important:
-- A user can create an account and enter dashboard.html.
+- A user must sign in to access the dashboard.
 - The dashboard shows that signed-in user's Firebase Authentication information.
-- Message reading is separately protected by Firestore Rules and is available only to YOUR_OWNER_UID.
+- Post changes are protected by Firestore Rules and are available only to YOUR_OWNER_UID. Message reads are currently allowed to authenticated users by the existing rules.
 - Total Users is intentionally not queried from the browser because exposing all user records is not a safe frontend pattern.
+- Blog subscription currently retains the original client-side confirmation; no subscription backend was configured in the original site.
